@@ -93,7 +93,7 @@
     <sys:String x:Key="AddGamesProgressDialog.Statistics.Processed">Processado</sys:String>
     <sys:String x:Key="AddGamesProgressDialog.Statistics.Added">Adicionado</sys:String>
     <sys:String x:Key="AddGamesProgressDialog.Statistics.Skipped">Ignorado</sys:String>
-    <sys:String x:Key="AddGamesProgressDialog.Statistics.Failed">Falhado</sys:String>
+    <sys:String x:Key="AddGamesProgressDialog.Statistics.Failed">Com falha</sys:String>
     <sys:String x:Key="AddGamesProgressDialog.Button.Close">Fechar</sys:String>
     <sys:String x:Key="AddGamesProgressDialog.Status.Complete">Concluído! Adicionados {0} jogo(s)</sys:String>
     <sys:String x:Key="AddGamesProgressDialog.Status.Initializing">A iniciar</sys:String>
@@ -1147,7 +1147,7 @@
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_guide.Comment">Lista de teclas a associar a GUIDE, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «0x08» é Backspace</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_shoulder.Title">Ombro esquerdo</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_shoulder.Comment">Lista de teclas a associar a LEFT_SHOULDER, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «Q I» associa tanto Q como I</sys:String>
-    <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_thumb.Title">Pressão do analógico esquerdo</sys:String>
+    <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_thumb.Title">Botão do analógico esquerdo</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_thumb.Comment">Lista de teclas a associar a LEFT_THUMB_PRESSED, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «Q I» associa tanto Q como I</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_thumb_down.Title">Analógico esquerdo para baixo</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_thumb_down.Comment">Lista de teclas a associar a LEFT_THUMB_DOWN, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «_S» significa S sem Shift</sys:String>
@@ -1161,7 +1161,7 @@
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_left_trigger.Comment">Lista de teclas a associar a LEFT_TRIGGER, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «Q I» associa tanto Q como I ao mesmo gatilho</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_shoulder.Title">Ombro direito</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_shoulder.Comment">Lista de teclas a associar a RIGHT_SHOULDER, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «Q I» associa tanto Q como I</sys:String>
-    <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_thumb.Title">Pressão do analógico direito</sys:String>
+    <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_thumb.Title">Botão do analógico direito</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_thumb.Comment">Lista de teclas a associar a RIGHT_THUMB_PRESSED, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «Q I» associa tanto Q como I</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_thumb_down.Title">Analógico direito para baixo</sys:String>
     <sys:String x:Key="ConfigUiSettings.HID.WinKey.keybind_right_thumb_down.Comment">Lista de teclas a associar a RIGHT_THUMB_DOWN, separadas por espaços. Formato: código de tecla virtual (0x26), caráter único (A-Z, 0-9), com modificadores (^ requer Shift, _ requer ausência de Shift). Exemplo: «0x28» é a seta para baixo</sys:String>
@@ -1456,7 +1456,7 @@
     <sys:String x:Key="ExtractProgressDialog.Status.Extracting">A extrair o ficheiro {0} de {1}</sys:String>
     <sys:String x:Key="ExtractProgressDialog.Status.Error">A extração falhou: {0}</sys:String>
     <sys:String x:Key="ExtractProgressDialog.Statistics.Extracted">Extraído</sys:String>
-    <sys:String x:Key="ExtractProgressDialog.Statistics.Failed">Falhado</sys:String>
+    <sys:String x:Key="ExtractProgressDialog.Statistics.Failed">Com falha</sys:String>
     <sys:String x:Key="ExtractProgressDialog.Button.Close">Fechar</sys:String>
 
     <!-- Text File Dialog -->

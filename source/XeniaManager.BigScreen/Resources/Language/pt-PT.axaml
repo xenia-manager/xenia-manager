@@ -199,7 +199,7 @@
     <!-- game modal achievements pane -->
     <sys:String x:Key="GameModal.Achievements.Sort.GamerscoreAwarded">Gamerscore atribuído</sys:String>
     <sys:String x:Key="GameModal.Achievements.Sort.Alphabetical">Alfabética</sys:String>
-    <sys:String x:Key="GameModal.Achievements.Sort.Achieved">Conseguidas</sys:String>
+    <sys:String x:Key="GameModal.Achievements.Sort.Achieved">Desbloqueadas</sys:String>
     <sys:String x:Key="GameModal.Achievements.Empty">Não foram encontradas conquistas</sys:String>
     <sys:String x:Key="GameModal.Achievements.EmptyCreate">Não foram encontradas conquistas.</sys:String>
     <sys:String x:Key="GameModal.Achievements.Create.Failed.Title">Falha na criação</sys:String>
