@@ -37,7 +37,8 @@ public class LocalizationHelper
         new CultureInfo("tr"), // Turkce
         new CultureInfo("it"), // Italiano
         new CultureInfo("es-ES"), // Spanish
-        new CultureInfo("fr") // French
+        new CultureInfo("fr"), // French
+        new CultureInfo("pt-PT") // Portuguese/Portugal
         // ... add your language code here
     ];
 
