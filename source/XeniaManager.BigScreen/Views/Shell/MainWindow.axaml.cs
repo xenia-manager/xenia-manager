@@ -36,6 +36,8 @@ public partial class MainWindow : FAAppWindow
     /// The in-flight header reveal fade; always completes to full opacity.
     /// </summary>
     private Tween _headerFade;
+    private Tween _overlayFade;
+    private Tween _modalFade;
 
     /// <summary>
     /// Whether the window can route input to the dashboard: enabled and the
@@ -143,6 +145,30 @@ public partial class MainWindow : FAAppWindow
         HeaderRow.Opacity = 0;
         _headerFade = Tween.Opacity(HeaderRow, 1, TimingConstants.LaunchFadeDuration);
         Find<DashboardView>()?.BeginReveal();
+    }
+
+    private static void FadeInLayer(Control target, ref Tween activeTween, TimeSpan duration)
+    {
+        activeTween.Stop();
+        target.Opacity = 0;
+        activeTween = Tween.Opacity(target, 1, duration);
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel vm)
+        {
+            return;
+        }
+
+        if (e.PropertyName is nameof(MainWindowViewModel.IsOverlayOpen) && vm.IsOverlayOpen)
+        {
+            FadeInLayer(OverlayLayer, ref _overlayFade, TimingConstants.OverlayFadeDuration);
+        }
+        else if (e.PropertyName is nameof(MainWindowViewModel.IsModalOpen) && vm.IsModalOpen)
+        {
+            FadeInLayer(ModalLayer, ref _modalFade, TimingConstants.ModalFadeDuration);
+        }
     }
 
     /// <summary>
@@ -387,6 +413,7 @@ public partial class MainWindow : FAAppWindow
             vm.QuitRequested += OnQuitRequested;
             vm.LibraryRefreshed += OnLibraryRefreshed;
             vm.DashboardRevealRequested += StartDashboardReveal;
+            vm.PropertyChanged += OnViewModelPropertyChanged;
 
             if (_gamepadService is { IsActive: true })
             {

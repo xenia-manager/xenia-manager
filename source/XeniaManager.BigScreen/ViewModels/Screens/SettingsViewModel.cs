@@ -78,6 +78,8 @@ public partial class SettingsViewModel : ViewModelBase
     private Color _originalPrimary;
     private Color _originalAccent;
     private XConfigResolutionOption? _originalXConfigResolution;
+    private XConfigOption<XLanguage>? _originalXConfigLanguage;
+    private XConfigOption<XOnlineCountry>? _originalXConfigCountry;
     private XConfigVersionOption? _originalXConfigVersion;
 
     /// <summary>
@@ -196,7 +198,9 @@ public partial class SettingsViewModel : ViewModelBase
                 or SettingsRowKind.TimeFormat
                 or SettingsRowKind.BackgroundMode
                 or SettingsRowKind.XConfigVersion
-                or SettingsRowKind.XConfig;
+                or SettingsRowKind.XConfig
+                or SettingsRowKind.XConfigLanguage
+                or SettingsRowKind.XConfigCountry;
         }
     }
 
@@ -358,6 +362,16 @@ public partial class SettingsViewModel : ViewModelBase
     public SettingsRowViewModel RowXConfig { get; } = new SettingsRowViewModel(SettingsRowKind.XConfig);
 
     /// <summary>
+    /// Row for the XConfig language card.
+    /// </summary>
+    public SettingsRowViewModel RowXConfigLanguage { get; } = new SettingsRowViewModel(SettingsRowKind.XConfigLanguage);
+
+    /// <summary>
+    /// Row for the XConfig country card.
+    /// </summary>
+    public SettingsRowViewModel RowXConfigCountry { get; } = new SettingsRowViewModel(SettingsRowKind.XConfigCountry);
+
+    /// <summary>
     /// Row for the XConfig version card (bottom of the screen).
     /// </summary>
     public SettingsRowViewModel RowXConfigVersion { get; } = new SettingsRowViewModel(SettingsRowKind.XConfigVersion);
@@ -401,6 +415,21 @@ public partial class SettingsViewModel : ViewModelBase
     public ObservableCollection<XConfigResolutionOption> XConfigResolutions { get; } =
         new ObservableCollection<XConfigResolutionOption>(Enum.GetValues<XConfigResolution>()
             .Select(value => new XConfigResolutionOption(value, value.ToString().TrimStart('R'))));
+
+    /// <summary>
+    /// Options shown in the XConfig language dropdown (excluding Invalid).
+    /// </summary>
+    public ObservableCollection<XConfigOption<XLanguage>> XConfigLanguages { get; } =
+        new ObservableCollection<XConfigOption<XLanguage>>(Enum.GetValues<XLanguage>()
+            .Where(value => value != XLanguage.Invalid)
+            .Select(value => new XConfigOption<XLanguage>(value, value.ToString())));
+
+    /// <summary>
+    /// Options shown in the XConfig country dropdown.
+    /// </summary>
+    public ObservableCollection<XConfigOption<XOnlineCountry>> XConfigCountries { get; } =
+        new ObservableCollection<XConfigOption<XOnlineCountry>>(Enum.GetValues<XOnlineCountry>()
+            .Select(value => new XConfigOption<XOnlineCountry>(value, value.ToString())));
 
     /// <summary>
     /// Options shown in the XConfig version dropdown: installed versions that
@@ -479,6 +508,12 @@ public partial class SettingsViewModel : ViewModelBase
     /// </summary>
     [ObservableProperty]
     public partial XConfigResolutionOption? SelectedXConfigResolution { get; set; }
+
+    [ObservableProperty]
+    public partial XConfigOption<XLanguage>? SelectedXConfigLanguage { get; set; }
+
+    [ObservableProperty]
+    public partial XConfigOption<XOnlineCountry>? SelectedXConfigCountry { get; set; }
 
     /// <summary>
     /// The selected option in the XConfig version dropdown.
@@ -639,6 +674,12 @@ public partial class SettingsViewModel : ViewModelBase
             case SettingsRowKind.XConfig:
                 SelectedXConfigResolution = _originalXConfigResolution;
                 break;
+            case SettingsRowKind.XConfigLanguage:
+                SelectedXConfigLanguage = _originalXConfigLanguage;
+                break;
+            case SettingsRowKind.XConfigCountry:
+                SelectedXConfigCountry = _originalXConfigCountry;
+                break;
             case SettingsRowKind.XConfigVersion:
                 SelectedXConfigVersion = _originalXConfigVersion;
                 break;
@@ -648,22 +689,25 @@ public partial class SettingsViewModel : ViewModelBase
     /// <summary>
     /// Cycles the XConfig resolution option by the given step, wrapping at both ends.
     /// </summary>
-    private void CycleXConfigResolution(int delta)
+    private static T? CycleOption<T>(ObservableCollection<T> options, T? currentItem, int delta) where T : class
     {
-        int count = XConfigResolutions.Count;
+        int count = options.Count;
         if (count == 0)
         {
-            return;
+            return currentItem;
         }
 
-        int current = XConfigResolutions.IndexOf(SelectedXConfigResolution!);
+        int current = currentItem != null ? options.IndexOf(currentItem) : -1;
         if (current < 0)
         {
             current = 0;
         }
 
-        SelectedXConfigResolution = XConfigResolutions[(current + delta + count) % count];
+        return options[(current + delta + count) % count];
     }
+
+    private void CycleXConfigResolution(int delta) =>
+        SelectedXConfigResolution = CycleOption(XConfigResolutions, SelectedXConfigResolution, delta);
 
     /// <summary>
     /// Steps the UI scale by the given direction (5% per step), clamped to 25-200%.
@@ -748,6 +792,10 @@ public partial class SettingsViewModel : ViewModelBase
             _xconfigFile = XConfigManager.LoadXConfig(version);
             SelectedXConfigResolution =
                 XConfigResolutions.FirstOrDefault(r => r.Value == _xconfigFile?.AvHdmiScreenSize);
+            SelectedXConfigLanguage =
+                XConfigLanguages.FirstOrDefault(l => l.Value == _xconfigFile?.Language);
+            SelectedXConfigCountry =
+                XConfigCountries.FirstOrDefault(c => c.Value == _xconfigFile?.Country);
         }
         finally
         {
@@ -785,6 +833,8 @@ public partial class SettingsViewModel : ViewModelBase
         {
             _rows.Add(RowXConfigVersion);
             _rows.Add(RowXConfig);
+            _rows.Add(RowXConfigLanguage);
+            _rows.Add(RowXConfigCountry);
         }
     }
 
@@ -870,6 +920,12 @@ public partial class SettingsViewModel : ViewModelBase
             case SettingsRowKind.XConfig:
                 _originalXConfigResolution = SelectedXConfigResolution;
                 break;
+            case SettingsRowKind.XConfigLanguage:
+                _originalXConfigLanguage = SelectedXConfigLanguage;
+                break;
+            case SettingsRowKind.XConfigCountry:
+                _originalXConfigCountry = SelectedXConfigCountry;
+                break;
             case SettingsRowKind.XConfigVersion:
                 _originalXConfigVersion = SelectedXConfigVersion;
                 break;
@@ -937,6 +993,12 @@ public partial class SettingsViewModel : ViewModelBase
                 break;
             case SettingsRowKind.XConfig:
                 CycleXConfigResolution(delta);
+                break;
+            case SettingsRowKind.XConfigLanguage:
+                SelectedXConfigLanguage = CycleOption(XConfigLanguages, SelectedXConfigLanguage, delta);
+                break;
+            case SettingsRowKind.XConfigCountry:
+                SelectedXConfigCountry = CycleOption(XConfigCountries, SelectedXConfigCountry, delta);
                 break;
             case SettingsRowKind.XConfigVersion:
                 CycleXConfigVersion(delta);
@@ -1162,6 +1224,8 @@ public partial class SettingsViewModel : ViewModelBase
             case SettingsRowKind.PrimaryColour:
             case SettingsRowKind.AccentColour:
             case SettingsRowKind.XConfig:
+            case SettingsRowKind.XConfigLanguage:
+            case SettingsRowKind.XConfigCountry:
             case SettingsRowKind.XConfigVersion:
                 OpenEditor(kind);
                 break;
@@ -1353,6 +1417,32 @@ public partial class SettingsViewModel : ViewModelBase
         XConfigManager.SaveXConfig(_xconfigFile, SelectedXConfigVersion.Version);
         Logger.Info<SettingsViewModel>(
             $"XConfig resolution set to {value.Value} ({SelectedXConfigVersion.DisplayName})");
+    }
+
+    partial void OnSelectedXConfigLanguageChanged(XConfigOption<XLanguage>? value)
+    {
+        if (_syncingXConfig || value == null || _xconfigFile == null || SelectedXConfigVersion == null)
+        {
+            return;
+        }
+
+        _xconfigFile.Language = value.Value;
+        XConfigManager.SaveXConfig(_xconfigFile, SelectedXConfigVersion.Version);
+        Logger.Info<SettingsViewModel>(
+            $"XConfig language set to {value.Value} ({SelectedXConfigVersion.DisplayName})");
+    }
+
+    partial void OnSelectedXConfigCountryChanged(XConfigOption<XOnlineCountry>? value)
+    {
+        if (_syncingXConfig || value == null || _xconfigFile == null || SelectedXConfigVersion == null)
+        {
+            return;
+        }
+
+        _xconfigFile.Country = value.Value;
+        XConfigManager.SaveXConfig(_xconfigFile, SelectedXConfigVersion.Version);
+        Logger.Info<SettingsViewModel>(
+            $"XConfig country set to {value.Value} ({SelectedXConfigVersion.DisplayName})");
     }
 
     partial void OnSelectedXConfigVersionChanged(XConfigVersionOption? value)

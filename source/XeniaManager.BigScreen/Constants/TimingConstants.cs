@@ -49,7 +49,17 @@ public static class TimingConstants
     /// </summary>
     public static readonly TimeSpan SplashMinimumShowTime = TimeSpan.FromSeconds(2);
 
-    public static readonly TimeSpan CardRowAnimationDuration = TimeSpan.FromMilliseconds(180);
+    public static readonly TimeSpan CardRowAnimationDuration = TimeSpan.FromMilliseconds(240);
+
+    /// <summary>
+    /// Duration of the fade-in transition when an overlay screen opens.
+    /// </summary>
+    public static readonly TimeSpan OverlayFadeDuration = TimeSpan.FromMilliseconds(220);
+
+    /// <summary>
+    /// Duration of the fade-in transition when a modal dialog opens.
+    /// </summary>
+    public static readonly TimeSpan ModalFadeDuration = TimeSpan.FromMilliseconds(180);
 
     /// <summary>
     /// How often the library load progress is reported while cards are built

@@ -87,6 +87,7 @@ public partial class SettingsView : UserControl
         _rowCards[vm.RowQuitToggle] = CardQuitToggle;
         _rowCards[vm.RowFullscreenToggle] = CardFullscreenToggle;
         _rowCards[vm.RowStartInBigScreenToggle] = CardStartInBigScreenToggle;
+        _rowCards[vm.RowRotateProfiles] = CardRotateProfiles;
         _rowCards[vm.RowBackgroundMode] = CardBackgroundMode;
         _rowCards[vm.RowPrimaryColour] = CardPrimaryColour;
         _rowCards[vm.RowAccentColour] = CardAccentColour;
@@ -94,6 +95,8 @@ public partial class SettingsView : UserControl
         _rowCards[vm.RowBackgroundImage] = CardBackgroundImage;
         _rowCards[vm.RowXConfigVersion] = CardXConfigVersion;
         _rowCards[vm.RowXConfig] = CardXConfig;
+        _rowCards[vm.RowXConfigLanguage] = CardXConfigLanguage;
+        _rowCards[vm.RowXConfigCountry] = CardXConfigCountry;
     }
 
     /// <summary>
@@ -140,6 +143,14 @@ public partial class SettingsView : UserControl
             case SettingsRowKind.XConfigVersion:
                 XConfigVersionCombo.IsDropDownOpen = true;
                 XConfigVersionCombo.Focus();
+                break;
+            case SettingsRowKind.XConfigLanguage:
+                XConfigLanguageCombo.IsDropDownOpen = true;
+                XConfigLanguageCombo.Focus();
+                break;
+            case SettingsRowKind.XConfigCountry:
+                XConfigCountryCombo.IsDropDownOpen = true;
+                XConfigCountryCombo.Focus();
                 break;
         }
     }

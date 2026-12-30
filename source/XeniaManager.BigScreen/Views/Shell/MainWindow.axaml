@@ -101,7 +101,8 @@
                                     Content="{Binding Dashboard}" />
 
                     <!-- OVERLAY LAYER (covers the whole window when a screen is open) -->
-                    <Panel Grid.Row="0"
+                    <Panel x:Name="OverlayLayer"
+                           Grid.Row="0"
                            Grid.RowSpan="2"
                            IsVisible="{Binding IsOverlayOpen}"
                            IsHitTestVisible="{Binding IsOverlayOpen}">
@@ -124,7 +125,8 @@
                      not a grid child, so the backdrop is always full-screen. The backdrop
                      hides while the screenshot viewer is the top modal (its own opaque
                      backdrop covers the window) -->
-                <Panel IsVisible="{Binding IsModalOpen}"
+                <Panel x:Name="ModalLayer"
+                       IsVisible="{Binding IsModalOpen}"
                        IsHitTestVisible="{Binding IsModalOpen}">
                     <!-- Transparent black backdrop over everything -->
                     <Border Background="{DynamicResource ModalBackdrop}"

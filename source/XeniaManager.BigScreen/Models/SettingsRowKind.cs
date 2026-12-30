@@ -23,5 +23,7 @@ public enum SettingsRowKind
     BackgroundImage,
     Gamepad,
     XConfigVersion,
-    XConfig
+    XConfig,
+    XConfigLanguage,
+    XConfigCountry
 }

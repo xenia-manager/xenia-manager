@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using TweenAvalonia;
 using XeniaManager.BigScreen.Constants;
 using XeniaManager.BigScreen.Utilities;
 using XeniaManager.BigScreen.ViewModels.Screens;
@@ -16,6 +17,33 @@ namespace XeniaManager.BigScreen.Views.Screens;
 /// </summary>
 public partial class LibraryView : UserControl
 {
+    private Tween _scrollTween;
+
+    private void AnimateScroll(ScrollViewer scrollViewer, double targetX, double targetY)
+    {
+        _scrollTween.Stop();
+        Vector start = scrollViewer.Offset;
+        Vector target = new Vector(targetX, targetY);
+        if (Math.Abs(start.X - target.X) < 1 && Math.Abs(start.Y - target.Y) < 1)
+        {
+            scrollViewer.Offset = target;
+            return;
+        }
+
+        _scrollTween = Tween.Custom(
+            scrollViewer,
+            0d,
+            1d,
+            (sv, t) =>
+            {
+                double eased = 1 - Math.Pow(1 - t, 3);
+                sv.Offset = new Vector(
+                    start.X + (target.X - start.X) * eased,
+                    start.Y + (target.Y - start.Y) * eased);
+            },
+            TimingConstants.CardRowAnimationDuration);
+    }
+
     /// <summary>
     /// Scrolls the carousel so the selected card stays visible (horizontal).
     /// </summary>
@@ -41,7 +69,7 @@ public partial class LibraryView : UserControl
 
         double offset = ScrollViewerHelper.CenterOnItem(
             selectedIndex, cardWidth, spacing, vm.Games.Count, viewport);
-        SvCarousel.Offset = new Vector(offset, 0);
+        AnimateScroll(SvCarousel, offset, 0);
     }
 
     /// <summary>
@@ -69,7 +97,7 @@ public partial class LibraryView : UserControl
 
         double offset = ScrollViewerHelper.CenterOnItem(
             selectedIndex, rowHeight, spacing, vm.Games.Count, viewport);
-        SvList.Offset = new Vector(0, offset);
+        AnimateScroll(SvList, 0, offset);
     }
 
     /// <summary>
