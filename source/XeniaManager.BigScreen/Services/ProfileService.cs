@@ -313,20 +313,24 @@ public class ProfileService : IProfileService
 
             VersionState state = StateForVersion(version);
             ulong xuid = state.ActiveProfile?.PathXuid?.Value ?? 0;
-            XLanguage language = state.ActiveProfile?.Language ?? XLanguage.Invalid;
-            XOnlineCountry country = state.ActiveProfile?.Country ?? (XOnlineCountry)0;
+            XLanguage profileLanguage = state.ActiveProfile?.Language ?? XLanguage.Invalid;
+            XOnlineCountry profileCountry = state.ActiveProfile?.Country ?? (XOnlineCountry)0;
 
-            if (IsProfileSynced(xconfig, xuid, language, country))
+            // Preserve existing XConfig language/country when the profile doesn't specify one.
+            XLanguage targetLanguage = profileLanguage != XLanguage.Invalid ? profileLanguage : xconfig.Language;
+            XOnlineCountry targetCountry = profileCountry != (XOnlineCountry)0 ? profileCountry : xconfig.Country;
+
+            if (IsProfileSynced(xconfig, xuid, targetLanguage, targetCountry))
             {
                 return;
             }
 
             xconfig.DefaultProfile = xuid;
-            xconfig.Language = language;
-            xconfig.Country = country;
+            xconfig.Language = targetLanguage;
+            xconfig.Country = targetCountry;
             XConfigManager.SaveXConfig(xconfig, version);
             Logger.Info<ProfileService>(
-                $"XConfig synced ({version}): default profile 0x{xuid:X16}, language {language}, country {country}");
+                $"XConfig synced ({version}): default profile 0x{xuid:X16}, language {targetLanguage}, country {targetCountry}");
         }
         catch (Exception ex)
         {

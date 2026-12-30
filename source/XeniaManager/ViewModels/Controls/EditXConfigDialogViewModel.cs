@@ -83,7 +83,7 @@ public partial class EditXConfigDialogViewModel : ViewModelBase
     {
         Logger.Trace<EditXConfigDialogViewModel>("Creating EditXConfigDialogViewModel");
 
-        _xconfig = XConfigFile.Create();
+        _xconfig = null!;
         _xeniaVersion = XeniaVersion.Canary;
 
         // Populate enum-based combobox collections
