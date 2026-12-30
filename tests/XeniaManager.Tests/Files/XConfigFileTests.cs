@@ -759,4 +759,18 @@ public class XConfigFileTests
         Assert.That(() => xconfig.MacAddress = [0x01, 0x02, 0x03], Throws.ArgumentException);
         Assert.That(() => xconfig.MacAddress = null!, Throws.ArgumentNullException);
     }
+
+    [Test]
+    public void SaveAndLoad_PreservesSpanishLanguageAndCountry()
+    {
+        string path = Path.Combine(_testFileLocation, "xconfig.settings");
+        XConfigFile xconfig = XConfigFile.Create();
+        xconfig.Language = XLanguage.Spanish;
+        xconfig.Country = XOnlineCountry.Spain;
+        xconfig.Save(path);
+
+        XConfigFile loaded = XConfigFile.Load(path);
+        Assert.That(loaded.Language, Is.EqualTo(XLanguage.Spanish));
+        Assert.That(loaded.Country, Is.EqualTo(XOnlineCountry.Spain));
+    }
 }
