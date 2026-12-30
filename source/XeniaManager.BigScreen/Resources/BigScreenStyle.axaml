@@ -397,11 +397,25 @@
                 Value="{DynamicResource CardBorder}" />
         <Setter Property="BorderThickness"
                 Value="3" />
+        <Setter Property="RenderTransform"
+                Value="scale(1)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush"
+                                 Duration="0:0:0.15"
+                                 Easing="CubicEaseOut" />
+                <TransformOperationsTransition Property="RenderTransform"
+                                               Duration="0:0:0.15"
+                                               Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
     </Style>
 
     <Style Selector="Border.settings-row.selected">
         <Setter Property="BorderBrush"
                 Value="{DynamicResource AccentColor}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1.01)" />
     </Style>
 
     <!-- GAME CARD SELECTED (grows; size driven by the ViewModel) -->
@@ -459,11 +473,25 @@
     <Style Selector="card|LibraryListItem Border#RowBorder">
         <Setter Property="BorderBrush"
                 Value="{DynamicResource CardBorderInner}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush"
+                                 Duration="0:0:0.15"
+                                 Easing="CubicEaseOut" />
+                <TransformOperationsTransition Property="RenderTransform"
+                                               Duration="0:0:0.15"
+                                               Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
     </Style>
 
     <Style Selector="card|LibraryListItem:pointerover Border#RowBorder, card|LibraryListItem:focus-visible Border#RowBorder, card|LibraryListItem.selected Border#RowBorder">
         <Setter Property="BorderBrush"
                 Value="{DynamicResource AccentColor}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1.01)" />
     </Style>
 
     <!-- game modal ACTION ROW (game modal options list) -->
@@ -489,11 +517,25 @@
     <Style Selector="card|GameActionRow Border#RowBorder">
         <Setter Property="BorderBrush"
                 Value="{DynamicResource CardBorder}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush"
+                                 Duration="0:0:0.15"
+                                 Easing="CubicEaseOut" />
+                <TransformOperationsTransition Property="RenderTransform"
+                                               Duration="0:0:0.15"
+                                               Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
     </Style>
 
     <Style Selector="card|GameActionRow:pointerover Border#RowBorder, card|GameActionRow:focus-visible Border#RowBorder, card|GameActionRow.selected Border#RowBorder">
         <Setter Property="BorderBrush"
                 Value="{DynamicResource AccentColor}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1.01)" />
     </Style>
 
     <Style Selector="card|GameActionRow.selected fluent|SymbolIcon">
@@ -526,6 +568,18 @@
                 Value="{DynamicResource CardBorder}" />
         <Setter Property="BoxShadow"
                 Value="{DynamicResource CardShadow}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush"
+                                 Duration="0:0:0.15"
+                                 Easing="CubicEaseOut" />
+                <TransformOperationsTransition Property="RenderTransform"
+                                               Duration="0:0:0.15"
+                                               Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
     </Style>
 
     <Style Selector="card|DiscOptionCard:pointerover:not(.missing) Border#RowBorder, card|DiscOptionCard:focus-visible:not(.missing) Border#RowBorder, card|DiscOptionCard.selected Border#RowBorder">
@@ -533,6 +587,8 @@
                 Value="{DynamicResource AccentColor}" />
         <Setter Property="BoxShadow"
                 Value="{DynamicResource CardShadowSelected}" />
+        <Setter Property="RenderTransform"
+                Value="scale(1.01)" />
     </Style>
 
     <Style Selector="card|DiscOptionCard.missing">

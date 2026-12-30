@@ -68,6 +68,8 @@
     <sys:String x:Key="Settings.Section.Controllers">Controllers</sys:String>
     <sys:String x:Key="Settings.Section.XConfig">XConfig</sys:String>
     <sys:String x:Key="Settings.XConfig.Resolution">Resolution</sys:String>
+    <sys:String x:Key="Settings.XConfig.Language">Language</sys:String>
+    <sys:String x:Key="Settings.XConfig.Country">Country</sys:String>
     <sys:String x:Key="Settings.XConfig.Version">Version</sys:String>
     <sys:String x:Key="Settings.ManageProfiles">Manage Profiles</sys:String>
     <sys:String x:Key="Settings.BackgroundType">Background Type</sys:String>

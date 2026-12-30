@@ -378,6 +378,40 @@
                     </DockPanel>
                 </Border>
 
+                <!-- XCONFIG LANGUAGE -->
+                <Border x:Name="CardXConfigLanguage"
+                        Classes="settings-card settings-row"
+                        Classes.selected="{Binding RowXConfigLanguage.IsSelected}"
+                        IsVisible="{Binding HasXConfig}">
+                    <DockPanel>
+                        <ComboBox x:Name="XConfigLanguageCombo"
+                                  Classes="settings-combo"
+                                  DockPanel.Dock="Right"
+                                  ItemsSource="{Binding XConfigLanguages}"
+                                  SelectedItem="{Binding SelectedXConfigLanguage}"
+                                  DisplayMemberBinding="{Binding DisplayName}" />
+                        <TextBlock Classes="settings-label"
+                                   Text="{DynamicResource Settings.XConfig.Language}" />
+                    </DockPanel>
+                </Border>
+
+                <!-- XCONFIG COUNTRY -->
+                <Border x:Name="CardXConfigCountry"
+                        Classes="settings-card settings-row"
+                        Classes.selected="{Binding RowXConfigCountry.IsSelected}"
+                        IsVisible="{Binding HasXConfig}">
+                    <DockPanel>
+                        <ComboBox x:Name="XConfigCountryCombo"
+                                  Classes="settings-combo"
+                                  DockPanel.Dock="Right"
+                                  ItemsSource="{Binding XConfigCountries}"
+                                  SelectedItem="{Binding SelectedXConfigCountry}"
+                                  DisplayMemberBinding="{Binding DisplayName}" />
+                        <TextBlock Classes="settings-label"
+                                   Text="{DynamicResource Settings.XConfig.Country}" />
+                    </DockPanel>
+                </Border>
+
             </StackPanel>
         </ScrollViewer>
 
